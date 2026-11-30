@@ -1,11 +1,11 @@
-# Mission Tabellencheck Version 2
+# Mission Tabellencheck Version 2.1
 
 Eine vollständig eigenständige Einzelanwendung für Auszubildende im zweiten Ausbildungsjahr Lagerlogistik. Läuft auf GitHub Pages ohne Backend, Datenbank oder Anmeldung.
 
 ## Funktionen
 
 - 44 Standardaufgaben auf drei Niveaus und 15 Tabellen bzw. Tabellenauszüge.
-- Antippbarer Begriffshelfer, Tabellenleselineal und kostenlose Tippkarten.
+- Antippbarer Begriffshelfer, Tabellenleselineal und drei gestufte Tippkarten (2, 4 und 8 Punkte zusätzlich).
 - Schnellfeuer: vier Fragen mit je 45 Sekunden, +5 Punkte je richtiger Antwort.
 - Schätzduell: zwei Fragen mit je 60 Sekunden, Tabelle erst nach Abgabe. Bis 10 Prozent Abweichung +10, bis 25 Prozent +5 Punkte.
 - Booster: 0, 5, 10 oder 20 Punkte vor einer unbekannten Frage setzen, höchstens den vorhandenen Stand. 90 Sekunden Antwortzeit.
@@ -13,7 +13,7 @@ Eine vollständig eigenständige Einzelanwendung für Auszubildende im zweiten A
 - Persönliche große Punkteanzeige zum handschriftlichen Tafelvergleich.
 - Zweitseitiges druckbares Notizbuch mit klaren Papieraufträgen.
 
-Jeder normale gewertete Auftrag zählt einmal +10 Punkte. Start- und Abschlusscheck sind ungewertet. Jede Bonusrunde zählt einmal pro Spiel. Bei Punktverlust bleiben gelöste Fachaufträge erhalten. Während einer laufenden Bonusrunde sind andere Aufträge gesperrt. Nach Abgabe kann die Lösung gelesen und die nächste Frage selbst gestartet werden.
+Jeder normale gewertete Auftrag zählt einmal +10 Punkte. Jede neue falsche Antwort kostet 3 Punkte; direkte Wiederholungen derselben falschen Antwort werden nicht doppelt abgezogen. Drei neue Aufgaben hintereinander beim ersten Versuch und ohne Hilfe bringen 5 Bonuspunkte. Falsche Antworten und gekaufte Tipps unterbrechen die Serie. Minuspunkte sind möglich. Start- und Abschlusscheck sind ungewertet und ohne Tipps. Jede Bonusrunde zählt einmal pro Spiel. Bei Punktverlust bleiben gelöste Fachaufträge erhalten. Während einer laufenden Bonusrunde sind andere Aufträge gesperrt. Nach Abgabe kann die Lösung gelesen und die nächste Frage selbst gestartet werden.
 
 ## Veröffentlichung auf GitHub Pages
 
@@ -78,6 +78,14 @@ Der Build ersetzt `docs` durch die neue veröffentlichbare Fassung. Geänderten 
 
 ## Prüfung
 
-13 automatisierte Tests prüfen unter anderem Einmalwertung, Schätzgrenzen, Booster, halben und vollen Einsatz, Verlust bei Zeitablauf, 0 Punkte, ungerade Punktestände und vier Schnellfeuerfragen. TypeScript und Produktionsbuild werden ebenfalls geprüft.
+21 automatisierte Tests prüfen unter anderem Einmalwertung, Schätzgrenzen, Booster, halben und vollen Einsatz, Verlust bei Zeitablauf, 0 Punkte, ungerade Punktestände und vier Schnellfeuerfragen. TypeScript und Produktionsbuild werden ebenfalls geprüft.
 
 Historische bzw. exemplarische Unterrichtstarife, keine aktuellen Versandangebote. Alltagsdaten sind fiktive Übungsdaten.
+
+## Neu in Version 2.1
+
+- Zahlen mit oder ohne Leerzeichen, Eurozeichen, Euro/EUR und passenden Einheiten; deutsches Komma, Dezimalpunkt und gängige Tausendertrennzeichen. Kompatible Umrechnungen wie Meter statt Kilometer werden berücksichtigt; falsche Einheiten bleiben falsch.
+- Tipp 1 kleiner Denkimpuls für 2 Punkte, Tipp 2 konkrete Eingrenzung für weitere 4 Punkte, Tipp 3 Lösungsweg samt Ergebnis für weitere 8 Punkte. Alle drei zusammen 14 Punkte. Gekaufte Tipps bleiben offen und werden nicht erneut berechnet.
+- Falsche Antworten in gewerteten Standardaufgaben und Schnellfeuer kosten 3 Punkte. Schätzungen außerhalb der 25-Prozent-Spanne bzw. ohne rechtzeitige Abgabe kosten ebenfalls 3 Punkte. Booster und Risiko verlieren ausschließlich den gewählten Einsatz, ohne zusätzlichen Abzug.
+- Animationen bei Punktänderungen, Treffer-Serie, visuelle Endspurt-Warnung, Timerleiste und optional zuschaltbare Sounds. Reduzierte Bewegung wird berücksichtigt.
+- Bereits gespeicherte Stände bleiben im Browser erhalten. Zuvor kostenlos genutzte Tipps werden nicht rückwirkend berechnet.
