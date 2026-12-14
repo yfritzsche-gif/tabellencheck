@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fresh,correct,estimateScore,standard,startRound,lockStake,settle,advanceRound,buyHint} from '../src/engine.ts';
+import {fresh,correct,estimateScore,standard,startRound,lockStake,settle,advanceRound,buyHint,learningStats} from '../src/engine.ts';
 import {parseQuantity} from '../src/answers.ts';
 const q={id:'q',answer:10,unit:'€',explanation:'10'};
 test('currency and whitespace variants',()=>{for(const s of ['37,43','37.43','37,43 €','37,43Euro',' EUR 37,43 ','€37.43','3 743 Cent'])assert.ok(correct(s,37.43,'€'),s)});
@@ -20,3 +20,13 @@ test('timeout counts as stake loss and reload retains deadline',()=>{let p=start
 test('unconfirmed bet expires at zero; normal tasks frozen',()=>{let p=startRound({...fresh('A'),points:80},'booster',['q'],0);p=lockStake(p,20,30000);assert.equal(p.active?.stake,0);assert.equal(standard(p,{id:'x',stage:1,answer:'1'},'1',0),p);assert.equal(buyHint(p,{id:'x',stage:1},1),p)});
 test('booster only loses the stake, no double penalty',()=>{for(const [input,want] of [['10 Euro',100],['9 €',60]] as const){let p=startRound({...fresh('A'),points:80},'booster',['q'],0);p=lockStake(p,20,1);p=settle(p,q,input,2);assert.equal(p.points,want)}});
 test('quickfire first success gives 5 and wrong/timeout costs 3',()=>{let p=startRound(fresh('A'),'quickfire',['a','b','c','d'],0);let now=1;for(const [id,input] of [['a','10 €'],['b','9 Euro'],['c','10'],['d','']] as const){p=settle(p,{...q,id},input,now++);p=advanceRound(p,now++)}assert.equal(p.points,4);assert.equal(p.completed.quickfire?.length,4);assert.equal(startRound(p,'quickfire',['a'],99),p)});
+
+test('learning mode: free hints, mistakes retained without deductions',()=>{let p={...fresh('L'),mode:'learning' as const,pace:'untimed' as const};p=buyHint(p,{id:'s',stage:1},1) as typeof p;assert.equal(p.points,0);assert.equal(p.attempts.s.hints,1);p=standard(p,{id:'s',stage:1,answer:'10'},'9',1) as typeof p;assert.equal(p.points,0);assert.equal(p.attempts.s.tries,1)});
+test('untimed round survives arbitrary elapsed time and reload',()=>{let p=startRound({...fresh('L'),mode:'learning',pace:'untimed'},'quickfire',['q'],0);assert.equal(p.active?.deadline,0);p=JSON.parse(JSON.stringify(p));p=settle(p,q,'10',99999999);assert.equal(p.points,5)});
+test('relaxed doubles both betting and answer time',()=>{let p=startRound({...fresh('L'),pace:'relaxed',points:20},'risk',['q'],100);assert.equal(p.active?.deadline,60100);p=lockStake(p,20,200);assert.equal(p.active?.deadline,180200)});
+test('learning risk cannot lose points',()=>{let p=startRound({...fresh('L'),mode:'learning',pace:'untimed',points:20},'risk',['q'],0);p=lockStake(p,20,999999);assert.equal(p.active?.stake,20);p=settle(p,q,'9',99999999);assert.equal(p.points,20)});
+test('solved task does not corrupt learning statistics',()=>{let p=standard(fresh('L'),{id:'s',stage:1,answer:'1'},'1',0);assert.equal(standard(p,{id:'s',stage:1,answer:'1'},'0',0),p)});
+
+import {questions,tables} from '../src/game-data.ts';
+test('all 56 tasks have valid tables, distinct ids and three usable hints',()=>{assert.equal(questions.length,56);assert.equal(new Set(questions.map(q=>q.id)).size,56);for(const q of questions){const t=tables.find(t=>t.id===q.table);assert.ok(t,q.id);assert.ok(t.rows[q.row],q.id);assert.ok(t.cols[q.col],q.id);assert.equal(q.hintTexts.length,3);assert.ok(q.hintTexts.every(h=>h.length>20));assert.ok(correct(q.answer,q.answer,q.unit),q.id)}});
+test('error rate counts distinct attempted answers and excludes other ids',()=>{let p=standard(fresh('L'),{id:'s',stage:1,answer:'1'},'0',0);p=standard(p,{id:'s',stage:1,answer:'1'},'1',0);assert.deepEqual(learningStats(p,['s']),{attempts:2,errors:1,rate:50,first:0});assert.equal(learningStats(p,['other']).attempts,0)});

@@ -89,3 +89,7 @@ Historische bzw. exemplarische Unterrichtstarife, keine aktuellen Versandangebot
 - Falsche Antworten in gewerteten Standardaufgaben und Schnellfeuer kosten 3 Punkte. Schätzungen außerhalb der 25-Prozent-Spanne bzw. ohne rechtzeitige Abgabe kosten ebenfalls 3 Punkte. Booster und Risiko verlieren ausschließlich den gewählten Einsatz, ohne zusätzlichen Abzug.
 - Animationen bei Punktänderungen, Treffer-Serie, visuelle Endspurt-Warnung, Timerleiste und optional zuschaltbare Sounds. Reduzierte Bewegung wird berücksichtigt.
 - Bereits gespeicherte Stände bleiben im Browser erhalten. Zuvor kostenlos genutzte Tipps werden nicht rückwirkend berechnet.
+
+## Version 2.2 – Schülerfeedback
+
+Neue Spiele starten im Lernmodus ohne Timer. Für den Wettbewerb kann die Lehrkraft Punktemodus und gleiche Zeitwahl vorgeben. Bestehende Spielstände bleiben erhalten; neue Einstellungen beim neuen Durchgang wählen. 56 Standardaufträge, 8 Schnellfeuerfragen, 4 Schätzfragen, persönliche Fehlerauswertung. Auf Handy über das Browsermenü zum Home-Bildschirm hinzufügen; nach erstem vollständigem Online-Aufruf offline nutzbar.
